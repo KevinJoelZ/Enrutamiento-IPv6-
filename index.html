@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enrutamiento Estático IPv6 | Guía Completa</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/>
+                    <circle cx="5" cy="19" r="1"/>
+                </svg>
+                <span>IPv6 Static Routing</span>
+            </div>
+            <div class="nav-links">
+                <a href="#" class="nav-link active" data-page="home">Inicio</a>
+                <a href="#" class="nav-link" data-page="concepts">Conceptos</a>
+                <a href="#" class="nav-link" data-page="commands">Comandos</a>
+                <a href="#" class="nav-link" data-page="gallery">Galería</a>
+                <a href="#" class="nav-link" data-page="video">Video</a>
+            </div>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Home Page -->
+        <section class="page active" id="home">
+            <div class="hero">
+                <div class="hero-content">
+                    <h1 class="hero-title">Enrutamiento Estático IPv6</h1>
+                    <p class="hero-subtitle">Guía completa de configuración y implementación</p>
+                    <p class="hero-description">
+                        Aprende a configurar rutas estáticas en redes IPv6 mediante línea de comandos e interfaz gráfica. 
+                        Documentación detallada de cada comando, sintaxis y su aplicación práctica en escenarios reales.
+                    </p>
+                    <div class="hero-buttons">
+                        <button class="btn btn-primary" onclick="navigateTo('concepts')">Explorar Conceptos</button>
+                        <button class="btn btn-secondary" onclick="navigateTo('commands')">Ver Comandos</button>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <div class="network-animation">
+                        <div class="node node-1"></div>
+                        <div class="node node-2"></div>
+                        <div class="node node-3"></div>
+                        <div class="connection c1"></div>
+                        <div class="connection c2"></div>
+                        <div class="connection c3"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="features">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+                        </svg>
+                    </div>
+                    <h3>Configuración por CLI</h3>
+                    <p>Implementación mediante línea de comandos con sintaxis detallada y explicación paso a paso.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
+                            <line x1="8" y1="21" x2="16" y2="21"/>
+                            <line x1="12" y1="17" x2="12" y2="21"/>
+                        </svg>
+                    </div>
+                    <h3>Interfaz Gráfica</h3>
+                    <p>Configuración de dispositivos PCs y laptops mediante interfaz gráfica intuitiva.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+                            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+                        </svg>
+                    </div>
+                    <h3>Documentación Completa</h3>
+                    <p>Referencia exhaustiva de comandos con sintaxis, función y utilidad práctica.</p>
+                </div>
+            </div>
+
+            <div class="intro-section">
+                <h2>¿Qué es el Enrutamiento Estático IPv6?</h2>
+                <div class="intro-content">
+                    <p>
+                        El enrutamiento estático en IPv6 es un método de configuración manual de rutas que permite a los 
+                        administradores de red definir explícitamente el camino que deben tomar los paquetes de datos 
+                        para llegar a su destino. A diferencia del enrutamiento dinámico, las rutas estáticas no cambian 
+                        automáticamente y deben ser configuradas y mantenidas manualmente.
+                    </p>
+                    <p>
+                        Este proyecto demuestra la configuración completa de una red IPv6 utilizando rutas estáticas, 
+                        abarcando desde la configuración básica de interfaces hasta la implementación de rutas 
+                        específicas para conectar diferentes segmentos de red. La implementación se realiza mediante 
+                        línea de comandos (CLI) en los routers y mediante interfaz gráfica en los dispositivos finales.
+                    </p>
+                    <div class="highlight-box">
+                        <h4>Beneficios del Enrutamiento Estático</h4>
+                        <ul>
+                            <li><strong>Control total:</strong> El administrador define exactamente el tráfico de red.</li>
+                            <li><strong>Bajo overhead:</strong> No consume recursos de procesamiento en protocolos de enrutamiento.</li>
+                            <li><strong>Seguridad:</strong> Mayor seguridad al no exponer información de enrutamiento.</li>
+                            <li><strong>Predictibilidad:</strong> El comportamiento de la red es completamente predecible.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Concepts Page -->
+        <section class="page" id="concepts">
+            <div class="page-header">
+                <h1>Conceptos de Enrutamiento Estático IPv6</h1>
+                <p>Fundamentos teóricos y arquitectura de IPv6</p>
+            </div>
+
+            <div class="concepts-grid">
+                <div class="concept-card">
+                    <h3>Direcciones IPv6</h3>
+                    <p>
+                        IPv6 utiliza direcciones de 128 bits, representadas en hexadecimal con grupos de 16 bits separados por dos puntos. 
+                        Esto proporciona un espacio de direccionamiento prácticamente ilimitado, solucionando el problema de 
+                        escasez de direcciones IPv4.
+                    </p>
+                    <div class="code-block">
+                        <code>2001:0DB8:0000:0000:0000:FF00:0042:8329</code>
+                    </div>
+                </div>
+
+                <div class="concept-card">
+                    <h3>Formato de Dirección</h3>
+                    <p>
+                        Las direcciones IPv6 pueden ser comprimidas eliminando ceros a la izquierda en cada grupo y reemplazando 
+                        secuencias de grupos de ceros con "::". Esta notación abreviada hace que las direcciones sean más legibles.
+                    </p>
+                    <div class="code-block">
+                        <code>2001:DB8::FF00:42:8329</code>
+                    </div>
+                </div>
+
+                <div class="concept-card">
+                    <h3>Tipos de Direcciones</h3>
+                    <p>
+                        IPv6 define varios tipos de direcciones: Unicast (una a una), Multicast (una a muchas), y Anycast (una a la más cercana). 
+                        También existen direcciones especiales como link-local, unique local y global.
+                    </p>
+                </div>
+
+                <div class="concept-card">
+                    <h3>Tabla de Enrutamiento</h3>
+                    <p>
+                        La tabla de enrutamiento IPv6 almacena información sobre las rutas disponibles. Cada entrada contiene 
+                        la red de destino, la máscara de subred, el gateway o siguiente salto, y la interfaz de salida.
+                    </p>
+                </div>
+
+                <div class="concept-card">
+                    <h3>Ruta Estática</h3>
+                    <p>
+                        Una ruta estática es una entrada manual en la tabla de enrutamiento que especifica explícitamente 
+                        el camino que debe tomar el tráfico hacia una red de destino. Se configura con el comando 
+                        <code>ipv6 route</code> seguido de la red de destino y el siguiente salto.
+                    </p>
+                </div>
+
+                <div class="concept-card">
+                    <h3>Siguiente Salto (Next Hop)</h3>
+                    <p>
+                        El siguiente salto es la dirección IP del router al que se debe enviar el paquete para que continúe 
+                        su viaje hacia el destino final. Puede ser una dirección IP o una interfaz de salida directa.
+                    </p>
+                </div>
+
+                <div class="concept-card">
+                    <h3>Ruta por Defecto</h3>
+                    <p>
+                        La ruta por defecto (::/0) es una ruta especial que coincide con cualquier destino que no tenga una 
+                        ruta más específica. Se utiliza como "último recurso" cuando no se encuentra una ruta específica.
+                    </p>
+                </div>
+
+                <div class="concept-card">
+                    <h3>Interfaz Link-Local</h3>
+                    <p>
+                        Las direcciones link-local (FE80::/10) son automáticamente configuradas en cada interfaz IPv6 y 
+                        solo son válidas dentro del enlace local. Se utilizan para comunicación con dispositivos en el mismo segmento.
+                    </p>
+                </div>
+
+                <div class="concept-card">
+                    <h3>Prefijo de Red</h3>
+                    <p>
+                        El prefijo de red en IPv6 es equivalente a la máscara de subred en IPv4. Se expresa como notación CIDR 
+                        (por ejemplo, /64) e indica cuántos bits del prefijo representan la porción de red de la dirección.
+                    </p>
+                    <div class="code-block">
+                        <code>2001:DB8:1234::/64</code>
+                    </div>
+                </div>
+
+                <div class="concept-card">
+                    <h3>Autoconfiguración Stateless</h3>
+                    <p>
+                        SLAAC (Stateless Address Autoconfiguration) permite que los dispositivos configuren automáticamente 
+                        sus direcciones IPv6 sin necesidad de un servidor DHCP. Utiliza el prefijo de red anunciado por el router 
+                        y genera la parte del host mediante la dirección MAC.
+                    </p>
+                </div>
+
+                <div class="concept-card">
+                    <h3>Tabla de Enrutamiento IPv6</h3>
+                    <p>
+                        La tabla de enrutamiento IPv6 contiene información sobre cómo alcanzar diferentes redes. 
+                        Incluye rutas conectadas, rutas estáticas configuradas manualmente, y rutas aprendidas dinámicamente. 
+                        Cada entrada tiene una distancia administrativa que determina su preferencia.
+                    </p>
+                </div>
+
+                <div class="concept-card">
+                    <h3>Distancia Administrativa</h3>
+                    <p>
+                        La distancia administrativa es un valor numérico (0-255) que indica la confiabilidad de una ruta. 
+                        Valores más bajos indican mayor preferencia. Las rutas estáticas tienen una distancia administrativa 
+                        predeterminada de 1, mientras que las rutas conectadas tienen 0.
+                    </p>
+                </div>
+
+                <div class="concept-card">
+                    <h3>Enrutamiento Estático vs Dinámico</h3>
+                    <p>
+                        El enrutamiento estático requiere configuración manual de cada ruta, ofreciendo control total pero 
+                        escalabilidad limitada. El enrutamiento dinámico utiliza protocolos como OSPFv3 o EIGRP para aprender 
+                        rutas automáticamente, siendo más escalable pero con mayor overhead de procesamiento.
+                    </p>
+                </div>
+
+                <div class="concept-card">
+                    <h3>ICMPv6</h3>
+                    <p>
+                        ICMPv6 es el protocolo de mensajes de control en IPv6, esencial para funciones como Neighbor Discovery 
+                        (descubrimiento de vecinos), Router Discovery (descubrimiento de routers), y diagnóstico de red mediante 
+                        ping y traceroute. Reemplaza varias funciones de ARP en IPv4.
+                    </p>
+                </div>
+
+                <div class="concept-card">
+                    <h3>Direcciones Globales Unicast</h3>
+                    <p>
+                        Las direcciones globales unicast (2000::/3) son enrutables en Internet y equivalentes a las direcciones 
+                        IPv4 públicas. Se asignan por autoridades de registro regional (RIRs) y permiten comunicación global 
+                        sin necesidad de NAT.
+                    </p>
+                </div>
+
+                <div class="concept-card">
+                    <h3>Direcciones Unique Local</h3>
+                    <p>
+                        Las direcciones unique local (FC00::/7) son equivalentes a las direcciones privadas IPv4 (10.0.0.0/8, 
+                        172.16.0.0/12, 192.168.0.0/16). No son enrutables en Internet y se utilizan para comunicación interna 
+                        dentro de una organización.
+                    </p>
+                </div>
+
+                <div class="concept-card">
+                    <h3>MTU en IPv6</h3>
+                    <p>
+                        IPv6 requiere un MTU mínimo de 1280 bytes en todos los enlaces. A diferencia de IPv4, los routers IPv6 
+                        no fragmentan paquetes; la fragmentación es responsabilidad del origen. PMTU Discovery se utiliza para 
+                        determinar el tamaño máximo de paquete que puede atravesar un camino.
+                    </p>
+                </div>
+
+                <div class="concept-card">
+                    <h3>Beneficios de IPv6</h3>
+                    <p>
+                        IPv6 ofrece espacio de direccionamiento prácticamente ilimitado, configuración simplificada mediante 
+                        autoconfiguración, mejor seguridad con IPsec nativo, headers más eficientes, y soporte mejorado para 
+                        QoS y movilidad. Elimina la necesidad de NAT y facilita la gestión de redes.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Commands Page -->
+        <section class="page" id="commands">
+            <div class="page-header">
+                <h1>Documentación de Comandos</h1>
+                <p>Referencia completa de comandos utilizados en la configuración</p>
+            </div>
+
+            <div class="commands-container">
+                <div class="command-item">
+                    <div class="command-header">
+                        <h3>enable</h3>
+                        <span class="command-mode">Modo Usuario → Modo Privilegiado</span>
+                    </div>
+                    <div class="command-syntax">
+                        <code>enable</code>
+                    </div>
+                    <div class="command-description">
+                        <p><strong>Función:</strong> Ingresa al modo de ejecución privilegiado desde el modo de usuario.</p>
+                        <p><strong>Utilidad:</strong> Permite acceder a comandos de configuración y diagnóstico. Es el primer paso para realizar cambios en la configuración del router.</p>
+                    </div>
+                </div>
+
+                <div class="command-item">
+                    <div class="command-header">
+                        <h3>configure terminal</h3>
+                        <span class="command-mode">Modo Privilegiado → Modo Configuración Global</span>
+                    </div>
+                    <div class="command-syntax">
+                        <code>configure terminal</code>
+                    </div>
+                    <div class="command-description">
+                        <p><strong>Función:</strong> Ingresa al modo de configuración global.</p>
+                        <p><strong>Utilidad:</strong> Permite realizar cambios en la configuración general del router, incluyendo interfaces, rutas y otros parámetros.</p>
+                    </div>
+                </div>
+
+                <div class="command-item">
+                    <div class="command-header">
+                        <h3>ipv6 unicast-routing</h3>
+                        <span class="command-mode">Modo Configuración Global</span>
+                    </div>
+                    <div class="command-syntax">
+                        <code>ipv6 unicast-routing</code>
+                    </div>
+                    <div class="command-description">
+                        <p><strong>Función:</strong> Habilita el enrutamiento de unicast IPv6 en el router.</p>
+                        <p><strong>Utilidad:</strong> Es un comando obligatorio para que el router pueda procesar y reenviar paquetes IPv6. Sin este comando, el router no funcionará como un router IPv6.</p>
+                    </div>
+                </div>
+
+                <div class="command-item">
+                    <div class="command-header">
+                        <h3>interface [tipo/número]</h3>
+                        <span class="command-mode">Modo Configuración Global → Modo Configuración de Interfaz</span>
+                    </div>
+                    <div class="command-syntax">
+                        <code>interface gigabitethernet 0/0</code>
+                    </div>
+                    <div class="command-description">
+                        <p><strong>Función:</strong> Ingresa al modo de configuración de una interfaz específica.</p>
+                        <p><strong>Utilidad:</strong> Permite configurar parámetros específicos de una interfaz como dirección IP, estado, y otros protocolos.</p>
+                    </div>
+                </div>
+
+                <div class="command-item">
+                    <div class="command-header">
+                        <h3>ipv6 address [dirección/prefijo]</h3>
+                        <span class="command-mode">Modo Configuración de Interfaz</span>
+                    </div>
+                    <div class="command-syntax">
+                        <code>ipv6 address 2001:DB8:1::1/64</code>
+                    </div>
+                    <div class="command-description">
+                        <p><strong>Función:</strong> Asigna una dirección IPv6 a la interfaz.</p>
+                        <p><strong>Utilidad:</strong> Configura la dirección IPv6 y el prefijo de subred. La interfaz puede tener múltiples direcciones IPv6.</p>
+                    </div>
+                </div>
+
+                <div class="command-item">
+                    <div class="command-header">
+                        <h3>no shutdown</h3>
+                        <span class="command-mode">Modo Configuración de Interfaz</span>
+                    </div>
+                    <div class="command-syntax">
+                        <code>no shutdown</code>
+                    </div>
+                    <div class="command-description">
+                        <p><strong>Función:</strong> Activa la interfaz.</p>
+                        <p><strong>Utilidad:</strong> Por defecto, las interfaces están en estado administrativamente down. Este comando las activa para que puedan transmitir y recibir datos.</p>
+                    </div>
+                </div>
+
+                <div class="command-item">
+                    <div class="command-header">
+                        <h3>ipv6 route [destino/prefijo] [siguiente-salto]</h3>
+                        <span class="command-mode">Modo Configuración Global</span>
+                    </div>
+                    <div class="command-syntax">
+                        <code>ipv6 route 2001:DB8:2::/64 2001:DB8:1::2</code>
+                    </div>
+                    <div class="command-description">
+                        <p><strong>Función:</strong> Configura una ruta estática IPv6.</p>
+                        <p><strong>Utilidad:</strong> Define explícitamente el camino para llegar a una red de destino. Es el comando principal para el enrutamiento estático. Especifica la red destino y el siguiente salto o interfaz de salida.</p>
+                    </div>
+                </div>
+
+                <div class="command-item">
+                    <div class="command-header">
+                        <h3>ipv6 route ::/0 [siguiente-salto]</h3>
+                        <span class="command-mode">Modo Configuración Global</span>
+                    </div>
+                    <div class="command-syntax">
+                        <code>ipv6 route ::/0 2001:DB8:1::2</code>
+                    </div>
+                    <div class="command-description">
+                        <p><strong>Función:</strong> Configura la ruta por defecto IPv6.</p>
+                        <p><strong>Utilidad:</strong> La ruta por defecto (::/0) coincide con cualquier dirección IPv6. Se utiliza como gateway de último recurso cuando no existe una ruta más específica.</p>
+                    </div>
+                </div>
+
+                <div class="command-item">
+                    <div class="command-header">
+                        <h3>show ipv6 route</h3>
+                        <span class="command-mode">Modo Privilegiado</span>
+                    </div>
+                    <div class="command-syntax">
+                        <code>show ipv6 route</code>
+                    </div>
+                    <div class="command-description">
+                        <p><strong>Función:</strong> Muestra la tabla de enrutamiento IPv6.</p>
+                        <p><strong>Utilidad:</strong> Permite verificar las rutas configuradas, aprender rutas conectadas, y diagnosticar problemas de conectividad. Esencial para troubleshooting.</p>
+                    </div>
+                </div>
+
+                <div class="command-item">
+                    <div class="command-header">
+                        <h3>show ipv6 interface brief</h3>
+                        <span class="command-mode">Modo Privilegiado</span>
+                    </div>
+                    <div class="command-syntax">
+                        <code>show ipv6 interface brief</code>
+                    </div>
+                    <div class="command-description">
+                        <p><strong>Función:</strong> Muestra un resumen del estado de las interfaces IPv6.</p>
+                        <p><strong>Utilidad:</strong> Proporciona información rápida sobre el estado administrativo y operativo de las interfaces, junto con sus direcciones IPv6 asignadas.</p>
+                    </div>
+                </div>
+
+                <div class="command-item">
+                    <div class="command-header">
+                        <h3>show running-config</h3>
+                        <span class="command-mode">Modo Privilegiado</span>
+                    </div>
+                    <div class="command-syntax">
+                        <code>show running-config</code>
+                    </div>
+                    <div class="command-description">
+                        <p><strong>Función:</strong> Muestra la configuración actual activa del router.</p>
+                        <p><strong>Utilidad:</strong> Permite verificar la configuración actual, guardar cambios y documentar la configuración implementada.</p>
+                    </div>
+                </div>
+
+                <div class="command-item">
+                    <div class="command-header">
+                        <h3>copy running-config startup-config</h3>
+                        <span class="command-mode">Modo Privilegiado</span>
+                    </div>
+                    <div class="command-syntax">
+                        <code>copy running-config startup-config</code>
+                    </div>
+                    <div class="command-description">
+                        <p><strong>Función:</strong> Guarda la configuración actual en la memoria permanente.</p>
+                        <p><strong>Utilidad:</strong> Sin este comando, la configuración se perderá al reiniciar el router. Es esencial para persistir los cambios realizados.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gallery Page -->
+        <section class="page" id="gallery">
+            <div class="page-header">
+                <h1>Galería de Capturas</h1>
+                <p>Documentación visual del proceso de configuración</p>
+            </div>
+
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="Capturas_web/1.jpeg" alt="Captura 1" loading="lazy">
+                    <div class="gallery-caption">Configuración inicial del router</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="Capturas_web/2.jpeg" alt="Captura 2" loading="lazy">
+                    <div class="gallery-caption">Asignación de direcciones IPv6</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="Capturas_web/3.jpeg" alt="Captura 3" loading="lazy">
+                    <div class="gallery-caption">Habilitación de enrutamiento IPv6</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="Capturas_web/4.jpeg" alt="Captura 4" loading="lazy">
+                    <div class="gallery-caption">Configuración de interfaces</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="Capturas_web/5.jpeg" alt="Captura 5" loading="lazy">
+                    <div class="gallery-caption">Configuración de rutas estáticas</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="Capturas_web/6.jpeg" alt="Captura 6" loading="lazy">
+                    <div class="gallery-caption">Verificación de tabla de enrutamiento</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="Capturas_web/7.jpeg" alt="Captura 7" loading="lazy">
+                    <div class="gallery-caption">Configuración de dispositivos finales</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="Capturas_web/8.jpeg" alt="Captura 8" loading="lazy">
+                    <div class="gallery-caption">Prueba de conectividad - Ping</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="Capturas_web/9.jpeg" alt="Captura 9" loading="lazy">
+                    <div class="gallery-caption">Verificación de rutas</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="Capturas_web/10.jpeg" alt="Captura 10" loading="lazy">
+                    <div class="gallery-caption">Configuración interfaz gráfica PC</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="Capturas_web/11.jpeg" alt="Captura 11" loading="lazy">
+                    <div class="gallery-caption">Configuración interfaz gráfica Laptop</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Video Page -->
+        <section class="page" id="video">
+            <div class="page-header">
+                <h1>Video Demostrativo</h1>
+                <p>Guía visual completa del proceso de configuración</p>
+            </div>
+
+            <div class="video-container">
+                <video controls class="video-player">
+                    <source src="Video_web/ENRUTAMIENTO ESTÁTICO IPV6.mp4" type="video/mp4">
+                    Tu navegador no soporta reproducción de video.
+                </video>
+                <div class="video-info">
+                    <h3>Enrutamiento Estático IPv6 - Demostración Completa</h3>
+                    <p>Este video muestra paso a paso todo el proceso de configuración del enrutamiento estático IPv6, incluyendo:</p>
+                    <ul>
+                        <li>Configuración inicial de routers mediante CLI</li>
+                        <li>Asignación de direcciones IPv6 a interfaces</li>
+                        <li>Configuración de rutas estáticas</li>
+                        <li>Configuración de dispositivos finales mediante interfaz gráfica</li>
+                        <li>Verificación de conectividad y troubleshooting</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p>&copy; <span id="currentYear"></span> Enrutamiento Estático IPv6 | Guía Educativa</p>
+            <p>Manejo de Redes Avanzadas - 5to Semestre</p>
+        </div>
+    </footer>
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox">
+        <button class="lightbox-close" id="lightboxClose">&times;</button>
+        <button class="lightbox-nav lightbox-prev" id="lightboxPrev">&#10094;</button>
+        <button class="lightbox-nav lightbox-next" id="lightboxNext">&#10095;</button>
+        <img class="lightbox-content" id="lightboxImage" src="" alt="">
+        <div class="lightbox-caption" id="lightboxCaption"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
